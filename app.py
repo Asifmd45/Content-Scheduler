@@ -464,4 +464,5 @@ def uploaded_file(filename):
 if __name__ == '__main__':
     # When running in debug mode, changes will automatically reload.
     # For production, set debug=False and use a production WSGI server (e.g., Gunicorn, uWSGI)
-    app.run(debug=True)
+    is_production = os.environ.get('FLASK_ENV') == 'production'
+    app.run(debug=not is_production, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
