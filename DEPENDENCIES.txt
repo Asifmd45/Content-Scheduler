@@ -1,0 +1,189 @@
+================================================================================
+                    PROJECT DEPENDENCIES & INSTALLATIONS
+================================================================================
+
+Project Name: Content Scheduler
+Date: January 2026
+
+================================================================================
+BACKEND DEPENDENCIES (Python)
+================================================================================
+
+Required Packages (pip install):
+1. Flask==2.3.0
+   - Web framework for building the application
+   - Handles routing, templates, and request/response
+   
+2. Werkzeug==2.3.0
+   - WSGI utility library (included with Flask)
+   - Components used:
+     * werkzeug.security - Password hashing functions
+     * werkzeug.utils - File utilities (secure_filename)
+
+Installation Command:
+    pip install Flask==2.3.0 Werkzeug==2.3.0
+
+Or using requirements.txt:
+    pip install -r requirements.txt
+
+Built-in Python Standard Libraries (NO INSTALLATION NEEDED):
+- os - Operating system operations
+- sqlite3 - SQLite database support
+- datetime - Date and time handling
+- logging - Application logging and debugging
+
+================================================================================
+FRONTEND DEPENDENCIES (HTML/CSS/JavaScript)
+================================================================================
+
+All frontend dependencies are loaded via CDN (Content Delivery Network).
+These are linked in templates/index.html and do NOT require local installation.
+
+1. Bootstrap 5.3.0
+   - CSS Framework for responsive UI design
+   - URL: https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css
+   - Used for: Grid system, modals, forms, buttons, responsive layout
+
+2. FontAwesome 6.4.0
+   - Icon Library
+   - URL: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css
+   - Used for: Icons throughout the application (calendar, filter, user, etc.)
+
+3. FullCalendar 5.11.5
+   - Calendar Component
+   - URL: https://cdn.jsdelivr.net/npm/fullcalendar@5.11.5/main.min.css
+   - Used for: Calendar view of scheduled content
+
+4. Google Fonts
+   - Typography/Font Families
+   - URL: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700
+   - Fonts: Inter (400, 500, 600) and Montserrat (600, 700)
+   - Used for: Custom typography throughout the app
+
+================================================================================
+DATABASE DEPENDENCIES
+================================================================================
+
+SQLite 3
+   - Local relational database
+   - File: scheduler.db
+   - Included with Python (no separate installation needed)
+   - Stores: Users data and Content/Ideas data
+
+Database Tables:
+   1. users (username, email, password)
+   2. content (title, description, platform, content_type, status, etc.)
+
+================================================================================
+LOCAL PROJECT FILES
+================================================================================
+
+Backend:
+   - app.py - Main Flask application
+
+Frontend:
+   - templates/index.html - Main HTML template
+   - templates/login.html - Login page
+   - templates/signup.html - Sign up page
+   - templates/profile.html - User profile page
+   - static/script.js - JavaScript functionality
+   - static/styles.css - Custom CSS styling
+   - static/uploads/ - Media file uploads directory
+
+================================================================================
+INSTALLATION INSTRUCTIONS
+================================================================================
+
+1. Clone/Download the project
+
+2. Navigate to project directory:
+   cd c:\Users\md asif\Desktop\Proj-Con-Sche
+
+3. Create virtual environment (optional but recommended):
+   python -m venv .venv
+   .venv\Scripts\activate
+
+4. Install Python dependencies:
+   pip install -r requirements.txt
+
+5. Run the application:
+   python app.py
+
+6. Open browser and go to:
+   http://localhost:5000
+
+================================================================================
+VERSION COMPATIBILITY
+================================================================================
+
+Python: 3.8+
+Flask: 2.3.0
+Werkzeug: 2.3.0
+Bootstrap: 5.3.0
+FontAwesome: 6.4.0
+FullCalendar: 5.11.5
+
+Browser Support: 
+   - Chrome/Edge (latest)
+   - Firefox (latest)
+   - Safari (latest)
+
+================================================================================
+OPTIONAL INSTALLATIONS
+================================================================================
+
+For Development:
+   - python-dotenv - For environment variable management
+   - pytest - For unit testing
+   - black - For code formatting
+   - flake8 - For code linting
+
+For Production:
+   - gunicorn - WSGI server for production
+   - python-decouple - For configuration management
+
+Installation:
+   pip install python-dotenv pytest black flake8 gunicorn python-decouple
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If you get "ModuleNotFoundError: No module named 'flask'":
+   - Make sure you've run: pip install -r requirements.txt
+   - Or: pip install Flask Werkzeug
+
+If styles/icons don't load:
+   - Check internet connection (CDN requires internet)
+   - Clear browser cache (Ctrl+Shift+Del)
+   - Check browser console for errors (F12)
+
+If media upload fails:
+   - Make sure static/uploads/ folder exists
+   - Check file permissions
+   - Verify file type is allowed (png, jpg, jpeg, gif, mp4, webm, ogg)
+
+================================================================================
+SUMMARY
+================================================================================
+
+Total Python Packages Required: 2
+   - Flask
+   - Werkzeug
+
+Total Frontend CDN Libraries: 4
+   - Bootstrap
+   - FontAwesome
+   - FullCalendar
+   - Google Fonts
+
+Total Database: 1
+   - SQLite (built-in)
+
+Install Command:
+   pip install -r requirements.txt
+
+Run Command:
+   python app.py
+
+================================================================================
