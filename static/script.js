@@ -133,7 +133,7 @@ function showConfirmation(message, onConfirm) {
 // Health check polling for startup splash
 let __healthIntervalId = null;
 function startHealthPolling() {
-    const splash = document.getElementById('startup-splash');
+    const splash = document.getElementById('splash');
     if (!splash) return;
     const maxWait = 90 * 1000; // 90 seconds
     const startTime = Date.now();
@@ -849,8 +849,10 @@ function addEventListenersToButtons(container) {
 
 // Initialize on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', async () => {
-    // Start polling /health to remove startup splash once backend is awake
-    try { startHealthPolling(); } catch (e) { /* ignore */ }
+    // Start polling /health to remove startup splash once backend is awake (only on index)
+    if (document.getElementById('splash')) {
+        try { startHealthPolling(); } catch (e) { /* ignore */ }
+    }
     initializeCalendar();
     await loadContent(); // This now also calls updateViews
     switchView('calendar'); // Start on the calendar view
