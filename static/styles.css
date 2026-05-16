@@ -380,33 +380,41 @@ a:hover {
   max-width: 520px;
 }
 .splash-logo {
-  width: 90px; /* ~40% larger */
+  width: 90px; /* requested size */
   height: 90px;
   object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 50%;
+  margin-bottom: 0; /* spacing handled by wrapper */
+  border: none; /* remove visible border */
+  box-shadow: none; /* remove any shadow */
+  background: transparent;
 }
 .splash-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 600;
-  font-size: 2rem; /* larger title */
-  margin: 0 0 10px;
+  font-size: 2.2rem; /* increased as requested */
+  margin: 0;
   color: #1a1a2e;
 }
 .splash-spinner {
-  width: 64px; /* ~30% larger */
-  height: 64px;
-  margin: 16px auto;
+  width: 48px; /* requested diameter */
+  height: 48px;
+  margin: 0 auto;
   border-radius: 50%;
-  border: 6px solid rgba(0,0,0,0.08);
-  border-top-color: #6A2F41; /* slightly darkened app accent for visibility */
+  border: 5px solid #e5e7eb; /* light gray track */
+  border-top-color: #8B3E54; /* app primary accent (reddish-pink) */
   animation: spin 1s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.splash-text { color: #555; margin-top: 10px; font-size: 1rem; }
+.splash-text { color: #555; margin-top: 0; font-size: 1rem; }
+.splash-tagline { color: #9ca3af; font-size: 0.85rem; margin-top: 0; }
 .splash-error p { color: #a33; margin-bottom: 8px; }
 .splash-error { margin-top: 12px; }
+
+/* Fade-in wrapper spacing */
+.splash-fade > * { margin-bottom: 20px; }
+.splash-fade > *:last-child { margin-bottom: 0; }
+.splash-fade { animation: fadeIn 0.4s ease-out; }
 
 /* Main Content Wrapper */
 
