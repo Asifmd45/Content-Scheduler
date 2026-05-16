@@ -461,6 +461,12 @@ def delete_content(content_id):
 def uploaded_file(filename):
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
+
+# Health check endpoint for readiness/liveness (used by splash screen polling)
+@app.route('/health', methods=['GET'])
+def health():
+    return jsonify({'status': 'ok'}), 200
+
 if __name__ == '__main__':
     # When running in debug mode, changes will automatically reload.
     # For production, set debug=False and use a production WSGI server (e.g., Gunicorn, uWSGI)

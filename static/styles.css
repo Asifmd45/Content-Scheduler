@@ -363,6 +363,51 @@ a:hover {
   font-size: 1rem;
 }
 
+/* Startup splash overlay */
+.startup-splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b1220; /* dark backdrop */
+  color: #ffffff;
+  z-index: 9999;
+}
+.startup-splash-inner {
+  text-align: center;
+  padding: 20px;
+  max-width: 420px;
+}
+.splash-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 2px solid rgba(255,255,255,0.06);
+}
+.splash-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+.splash-spinner {
+  width: 48px;
+  height: 48px;
+  margin: 12px auto;
+  border-radius: 50%;
+  border: 5px solid rgba(255,255,255,0.12);
+  border-top-color: #8B3E54; /* app accent */
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.splash-text { color: #cbd5e1; margin-top: 8px; }
+.splash-error p { color: #fecaca; margin-bottom: 8px; }
+.splash-error { margin-top: 8px; }
+
 /* Main Content Wrapper */
 
 .content-wrapper {
